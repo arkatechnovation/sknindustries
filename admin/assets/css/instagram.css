@@ -1,0 +1,8 @@
+.instagram-preview { width: 180px; height: 180px; object-fit: cover; border-radius: 8px; margin-top: 12px; }
+.instagram-preview[hidden] { display: none; }
+.instagram-thumbnail { object-fit: cover; border-radius: 6px; }
+.instagram-table { min-width: 1000px; }
+.instagram-table td { max-width: 240px; overflow-wrap: anywhere; }
+.instagram-caption { white-space: pre-wrap; }
+.instagram-order { width: 80px; }
+#post-form { scroll-margin-top: 85px; }

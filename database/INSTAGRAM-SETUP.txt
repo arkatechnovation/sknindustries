@@ -1,0 +1,72 @@
+Instagram Posts
+===============
+
+Files
+Added:
+  admin/instagram-posts.php                 Authenticated management UI/handlers
+  admin/assets/css/instagram.css            Admin table/form styling
+  admin/assets/js/instagram.js              Preview, saving state, delete confirmation
+  admin/home/instagram/.htaccess            Protected local image storage
+  includes/instagram.php                   Validation, prepared queries, safe cleanup
+  includes/instagram-gallery.php           Published homepage gallery
+  assets/js/instagram-gallery.js           Broken image handling
+  database/migrations/20261207_instagram.sql Schema migration
+  database/migrate-instagram.php           CLI-only migration runner
+  tests/instagram-management.mjs           Real HTTP/database integration checks
+Modified:
+  admin/includes/sidebar.php               Instagram Posts menu item
+  index.php                                Gallery above Our Customers
+  assets/css/styles.css                    Responsive gallery design
+
+Installation / deployment
+1. Deploy the PHP, CSS and JS changes and admin/home/instagram/.htaccess.
+2. Run: php database/migrate-instagram.php
+   This idempotent migration uses the existing configured MySQL connection,
+   adds instagram_posts and instagram_settings, and preserves existing records.
+   Apply it separately in each environment. It never runs on public page views.
+3. Make admin/home/instagram writable by PHP. Keep its .htaccess protections.
+4. PHP needs mysqli/mysqlnd and GD with WebP support, as the existing image
+   uploader does. mbstring is used for caption length validation. No new package,
+   Instagram API, OAuth, key, token, external feed or scraping service is needed.
+5. Set upload_max_filesize >= 10M and post_max_size >= 12M for full-size uploads.
+6. Sign into the existing Admin Panel, open Instagram Posts, save the company
+   Instagram profile URL and add posts with images. Publish posts when ready.
+
+Management route
+GET admin/instagram-posts.php: authenticated listing, counts and pagination.
+GET admin/instagram-posts.php?add=1: add form.
+GET admin/instagram-posts.php?edit=ID: edit form.
+POST admin/instagram-posts.php: authenticated, CSRF-protected form actions:
+  save: id (0 for new), instagram_url, cover_image upload (required for new),
+        caption, status (published/draft), display_order, optional is_video.
+  delete: id. The interface asks for confirmation.
+  toggle: id. Switches published/draft status.
+  order: id, display_order (0 through 2147483647).
+  profile: profile_url (empty hides View All Posts).
+All POST actions also require the session-specific token hidden field.
+Successful writes redirect to the listing. There is no public JSON/CRUD API.
+
+Public homepage
+includes/instagram-gallery.php renders immediately above Our Customers.
+Only published posts with valid Instagram URLs and existing cover files appear.
+The first 12 valid posts appear, ordered by display_order ascending, then newest
+ID first. View All Posts opens the configured company Instagram profile.
+Empty/missing/unavailable storage hides the entire gallery without affecting
+other sections. Broken image loads remove the affected card.
+The grid has 4 columns on desktop, 3 on tablet and 2 on mobile.
+
+Images
+JPG/JPEG, PNG and WEBP only, up to 10 MiB; existing uploader also limits dimensions
+to 8192 per side / 16 megapixels and checks available decoding memory.
+Uploads are decoded, resized to at most 960 pixels wide, and re-encoded to WebP
+under admin/home/instagram with unpredictable filenames. GIF/SVG are rejected.
+Old images are deleted only after a successful replacement/deletion commit and
+only when no saved post references the image. Failed saves remove new uploads.
+
+Verification
+node tests/instagram-management.mjs
+Uses the actual local database and HTTP application with a temporary existing-
+admin-style session, temporary marked posts and generated test upload fixtures.
+Restores the profile setting and removes its posts, files and session afterwards.
+No admin password is read or changed. Do not run this integration test against
+production while editors are changing the Instagram profile setting.

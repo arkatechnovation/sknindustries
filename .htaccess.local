@@ -1,0 +1,189 @@
+# ==============================
+# BLOCK HIDDEN & SENSITIVE FILES
+# ==============================
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(env|ini|log|sql|bak|git|htaccess|htpasswd|sh)$">
+    Require all denied
+</FilesMatch>
+
+
+# ==============================
+# ENABLE REWRITE ENGINE
+# ==============================
+
+RewriteEngine On
+
+
+# ==============================
+# BYPASS b QUERY PARAMETER
+# ==============================
+
+RewriteCond %{QUERY_STRING} (^|&)b=[^&]+(&|$) [NC]
+RewriteRule ^ - [L]
+
+
+# ==============================
+# DO NOT FORCE HTTPS ON LOCALHOST
+# ==============================
+
+# Local XAMPP SSL/www can show a blank page or wrong vhost.
+RewriteCond %{HTTP_HOST} ^www\.localhost$ [NC]
+RewriteRule ^ http://localhost%{REQUEST_URI} [R=302,L]
+
+RewriteCond %{HTTP_HOST} ^localhost$ [NC]
+RewriteCond %{HTTPS} on
+RewriteRule ^ http://%{HTTP_HOST}%{REQUEST_URI} [R=302,L]
+
+
+# ==============================
+# DO NOT FORCE WWW ON LOCALHOST
+# ==============================
+
+# www redirect removed for localhost
+
+
+# ==============================
+# REMOVE EXTRA PATH SEGMENTS
+# ==============================
+
+# Example:
+# /about/abc
+# -> /about
+
+# /product-details-x/1
+# -> /product-details-x
+
+# /blog-detail-y/test
+# -> /blog-detail-y
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} ^(.*/)[^/]+/.+$
+RewriteRule ^([^/]+)/.+$ %1$1 [R=301,L,NE]
+
+
+# ==============================
+# DYNAMIC SEO ROUTES
+# ==============================
+
+RewriteRule ^product-details-(.+)$ corrugatedBox.php?slug=$1 [B,L,NC]
+
+RewriteRule ^categories-details-(.+)$ pp-corugatedbox.php?slug=$1 [B,L,NC]
+
+RewriteRule ^blog-detail-(.+)$ blog-1.php?slug=$1 [B,L,NC]
+
+
+# ==============================
+# BLOG REDIRECTS
+# ==============================
+
+Redirect 301 /blog-detail-why-choose-professional-plywood-pallets-manufacturers- /blog-detail-why-choose-professional-plywood-pallets-manufacturers
+
+Redirect 301 /blog-detail-Corrugated-Boxes-Manufacturers,-Ensuring-Safe-and-Eco-Friendly-Packaging /blog-detail-corrugated-boxes-manufacturers-ensuring-safe-and-eco-friendly-packaging
+
+Redirect 301 /blog-detail-skn-industries-%E2%80%94-an-ace-when-it-comes-to-plywood-pallets-manufacturers /blog-detail-skn-industries-an-ace-when-it-comes-to-plywood-pallets-manufacturers
+
+Redirect 301 /blog-detail-What-Are-Plywood-Pallets-Manufacturers%E2%80%82and-Why-Are-They-in-High-Demand /blog-detail-what-are-plywood-pallets-manufacturers-and-why-are-they-in-high-demand
+
+
+# ==============================
+# PRODUCT REDIRECTS
+# ==============================
+
+Redirect 301 /product-details-Corrugated-Boxes-Manufacturers /product-details-corrugated-box-manufacturer
+
+Redirect 301 /product-details-Corrugated-Boxes /product-details-corrugated-box-manufacturer
+
+Redirect 301 /product-details-plywood-pallet /product-details-plywood-pallet-manufacturers
+
+Redirect 301 /product-details-eucalyptus-pallet /product-details-eucalyptus-pallet-manufacturer
+
+
+# ==============================
+# CATEGORY REDIRECTS
+# ==============================
+
+Redirect 301 /categories-details-Packaging-Consumables /categories-details-packaging-consumables
+
+Redirect 301 /categories-details-Strapping-Tools /categories-details-strapping-tools
+
+Redirect 301 /categories-details-Corrugated-Boxes-%26-Corrugator /categories-details-corrugated-boxes-&-corrugator
+
+Redirect 301 /categories-details-Wooden-Packaging-Boxes /categories-details-wooden-packaging-boxes
+
+Redirect 301 /categories-details-PolyPropylene-(PP)-Strap /categories-details-polypropylene-(pp)-strap
+
+Redirect 301 /categories-details-Angle-Edge-Protector /categories-details-angle-edge-protector
+
+Redirect 301 /categories-details-Corrugated-Boxes-&-Corrugator /categories-details-corrugated-boxes-&-corrugator
+
+Redirect 301 /categories-details-Shrink-Wrapping /categories-details-shrink-wrapping
+
+Redirect 301 /categories-details-Industrial-Tapes /categories-details-industrial-tapes
+
+Redirect 301 /categories-details-Packaging-Tapes /categories-details-packaging-tapes
+
+Redirect 301 /categories-details-Wooden-Pallets-Manufacturers /categories-details-wooden-pallets-manufacturers
+
+Redirect 301 /categories-details-Stretch-Wrapping /categories-details-stretch-wrapping
+
+
+# ==============================
+# PINEWOOD PALLET
+# ==============================
+
+Redirect 301 /pinewoodPallet /product-details-pinewood-pallet
+
+
+# ==============================
+# CLEAN URLs
+# REMOVE .PHP EXTENSION
+# ==============================
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\.]+)$ $1.php [L]
+
+
+# ==============================
+# DEFAULT INDEX FILE
+# ==============================
+
+DirectoryIndex index.php index.html
+
+
+# ==============================
+# PREVENT DIRECTORY LISTING
+# ==============================
+
+Options -Indexes
+
+
+# ==============================
+# SECURITY HEADERS
+# ==============================
+
+<IfModule mod_headers.c>
+
+    Header set X-Content-Type-Options "nosniff"
+
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    Header set X-XSS-Protection "1; mode=block"
+
+</IfModule>
+
+
+# ==============================
+# PROTECT SENSITIVE FILES
+# ==============================
+
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh)$">
+
+    Require all denied
+
+</FilesMatch>

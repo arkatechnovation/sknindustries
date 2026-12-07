@@ -1,0 +1,110 @@
+# Production .htaccess: upload this file as public_html/.htaccess
+# Domain: https://www.sknindustries.com
+
+# Block .env and all hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Block sensitive files
+<FilesMatch "\.(env|ini|log|sql|bak|git|htaccess|htpasswd)$">
+    Require all denied
+</FilesMatch>
+
+# Security: prevent directory listing and block backup/sensitive artifacts.
+# This does not block robots.txt, llms.txt, sitemap.xml, or .php pages.
+Options -Indexes
+<FilesMatch "\.(bak|sql|log|ini|sh|env|old|orig)$">
+    Require all denied
+</FilesMatch>
+
+# Enable rewrite engine
+RewriteEngine On
+
+# Force HTTPS + canonical www in one hop.
+# Cloudflare note: if SSL mode is Flexible, HTTPS redirects can loop. Use Full/Full(strict).
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\.sknindustries\.com$ [NC]
+RewriteRule ^ https://www.sknindustries.com%{REQUEST_URI} [L,R=301]
+
+# Return 410 only for URLs containing the b query parameter.
+RewriteCond %{QUERY_STRING} (^|&)b= [NC]
+RewriteRule ^ - [G,L]
+
+# Normalize extra segments only on known public detail URLs and PHP pages.
+# THE_REQUEST prevents redirects of internally rewritten PHP/PATH_INFO URLs.
+# Admin, assets and upload paths are not captured by these rules.
+RewriteCond %{THE_REQUEST} "\s/+[^?\s]+/" [NC]
+RewriteRule ^((?:product-details|categories-details|blog-detail)-[^/]+)/.+$ /$1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} "\s/+[^?\s]+/" [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^([^/.]+)/.+$ /$1 [R=301,L]
+
+# Dynamic SEO routes
+RewriteRule ^product-details-(.+)$ corrugatedBox.php/$1 [L,QSA,NC]
+RewriteRule ^categories-details-(.+)$ pp-corugatedbox.php/$1 [L,QSA,NC]
+RewriteRule ^blog-detail-(.+)$ blog-1.php/$1 [L,QSA,NC]
+
+# Blog Redirects
+Redirect 301 /blog-detail-why-choose-professional-plywood-pallets-manufacturers- /blog-detail-why-choose-professional-plywood-pallets-manufacturers
+
+Redirect 301 /blog-detail-Corrugated-Boxes-Manufacturers,-Ensuring-Safe-and-Eco-Friendly-Packaging /blog-detail-corrugated-boxes-manufacturers-ensuring-safe-and-eco-friendly-packaging
+
+Redirect 301 /blog-detail-skn-industries-—-an-ace-when-it-comes-to-plywood-pallets-manufacturers /blog-detail-skn-industries-an-ace-when-it-comes-to-plywood-pallets-manufacturers
+
+Redirect 301 /blog-detail-What-Are-Plywood-Pallets-Manufacturers and-Why-Are-They-in-High-Demand /blog-detail-what-are-plywood-pallets-manufacturers-and-why-are-they-in-high-demand
+
+# Product Redirects
+Redirect 301 /product-details-Corrugated-Boxes-Manufacturers /product-details-corrugated-box-manufacturer
+
+Redirect 301 /product-details-Corrugated-Boxes /product-details-corrugated-box-manufacturer
+
+Redirect 301 /product-details-plywood-pallet /product-details-plywood-pallet-manufacturers
+
+Redirect 301 /product-details-eucalyptus-pallet /product-details-eucalyptus-pallet-manufacturer
+
+
+Redirect 301 /categories-details-Packaging-Consumables /categories-details-packaging-consumables
+Redirect 301 /categories-details-Strapping-Tools /categories-details-strapping-tools
+Redirect 301 /categories-details-Corrugated-Boxes-&-Corrugator /categories-details-corrugated-boxes-&-corrugator
+Redirect 301 /categories-details-Wooden-Packaging-Boxes /categories-details-wooden-packaging-boxes
+Redirect 301 /categories-details-PolyPropylene-(PP)-Strap /categories-details-polypropylene-(pp)-strap
+Redirect 301 /categories-details-Angle-Edge-Protector /categories-details-angle-edge-protector
+Redirect 301 /categories-details-Shrink-Wrapping /categories-details-shrink-wrapping
+Redirect 301 /categories-details-Industrial-Tapes /categories-details-industrial-tapes
+Redirect 301 /categories-details-Packaging-Tapes /categories-details-packaging-tapes
+Redirect 301 /categories-details-Wooden-Pallets-Manufacturers /categories-details-wooden-pallets-manufacturers
+
+Redirect 301 /categories-details-Stretch-Wrapping /categories-details-stretch-wrapping
+
+Redirect 301 /pinewoodPallet /product-details-pinewood-pallet
+
+
+# Resolve extensionless URLs internally; existing .php links remain valid.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\.]+)$ $1.php [L]
+
+# Default index file
+DirectoryIndex index.php index.html
+
+# Basic security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Protect sensitive files
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sh)$">
+    Require all denied
+</FilesMatch>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
