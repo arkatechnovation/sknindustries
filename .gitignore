@@ -1,3 +1,58 @@
+# Local credentials and environment settings
 .env
 .env.*
 !.env.example
+!.env.*.example
+# Apache configuration files and environment variants
+.htaccess
+.htaccess.*
+*.htaccess
+*.key
+*.p12
+*.pfx
+
+# Database dumps and backups (keep versioned schema migrations)
+/backup/
+*.sql
+*.sql.gz
+*.sql.zip
+!/database/migrations/*.sql
+*.bak
+*.backup
+*.orig
+*.rej
+*~
+
+# Runtime logs, sessions and temporary files
+*.log
+error_log
+error_log.*
+sess_*
+*.tmp
+*.temp
+/tmp/
+/temp/
+/.cache/
+.phpunit.cache/
+.phpunit.result.cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Locally installed dependencies; keep the site's bundled libraries
+node_modules/
+/vendor/
+
+# Editor and operating-system metadata
+/.idea/
+/.vscode/
+/.vs/
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+
+# Image-generation working notes; keep the finished website images
+*.prompt.txt
