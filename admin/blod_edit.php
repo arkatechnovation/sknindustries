@@ -29,8 +29,8 @@ if (isset($_POST['blog_update'])) {
     $meta_title = $_POST['meta_title'] ?? '';
     $meta_description = $_POST['meta_description'] ?? '';
     $meta_keyword = $_POST['meta_keyword'] ?? '';
-    $canonical_url = $_POST['canonical_url'] ?? '';
-    $slug_url = trim($_POST['slug_url'] ?? '');
+    $canonical_url = strtolower(trim($_POST['canonical_url'] ?? ''));
+    $slug_url = strtolower(trim($_POST['slug_url'] ?? ''));
     $description = $_POST['description'] ?? '';
     $location = __DIR__ . "/../blog/images/";
 

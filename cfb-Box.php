@@ -29,7 +29,7 @@
     <script src="https://code.jquery.com/jquery-3.7.1.js"
         integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-     <link rel="canonical" href="https://www.sknindustries.com/cfb-Box" />
+     <link rel="canonical" href="https://www.sknindustries.com/cfb-box" />
 </head>
 
 <body>

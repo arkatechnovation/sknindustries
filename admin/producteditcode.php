@@ -30,7 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $metakeyword = $_POST['metakeyword'];
     $metadescription = $_POST['metadescription'];
     $metatitle = $_POST['metatitle'];
-    $canonical_url = $_POST['canonical_url'];
+    $canonical_url = strtolower(trim($_POST['canonical_url']));
     $image_alt = trim(preg_replace('/\s+/', ' ', (string) ($_POST['image_alt'] ?? '')));
     if ($image_alt === '') {
         $image_alt = $a3;
@@ -67,7 +67,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $oldSlug = trim((string) ($oldRow['slug_url'] ?? ''));
     }
 
-    $slug = $oldSlug !== '' ? $oldSlug : createSlug($a3);
+    $slug = $oldSlug !== '' ? strtolower($oldSlug) : createSlug($a3);
 
     $oldImageArray = array_values(array_filter(array_map('trim', explode(',', (string) $oldImages))));
     $orderedOldImages = [];
@@ -90,8 +90,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $allImages = array_merge($remainingImages, $file_names);
     $image1 = implode(",", $allImages);
 
-    $update = mysqli_prepare($con, "UPDATE product SET catid=?, product_name=?, product_url=IF(product_url IS NULL OR product_url = '', ?, product_url), image1=?, image_alt=?, metakeyword=?, metadescription=?, metatitle=?, canonical_url=?, date=?, description=?, slug_url=? WHERE proid=?");
-    mysqli_stmt_bind_param($update, "isssssssssssi", $a1, $a3, $a3, $image1, $image_alt, $metakeyword, $metadescription, $metatitle, $canonical_url, $a5, $description, $slug, $a0);
+    $update = mysqli_prepare($con, "UPDATE product SET catid=?, product_name=?, product_url=TRIM(LEADING '/' FROM ?), image1=?, image_alt=?, metakeyword=?, metadescription=?, metatitle=?, canonical_url=?, date=?, description=?, slug_url=? WHERE proid=?");
+    mysqli_stmt_bind_param($update, "isssssssssssi", $a1, $a3, $slug, $image1, $image_alt, $metakeyword, $metadescription, $metatitle, $canonical_url, $a5, $description, $slug, $a0);
 
     if (mysqli_stmt_execute($update)) {
 

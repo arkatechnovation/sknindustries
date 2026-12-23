@@ -65,7 +65,7 @@
                     <img src="assets/imgs/products/plywoodpallets.jpg" alt="Skn industries" width="100%"
                         style="justify-content: center;">
                     <div class="d-flex justify-content-center" style="margin-top: 43%;">
-                        <a href="plywoodPallet.php" style="text-decoration:none">
+                        <a href="plywoodpallet.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">
@@ -84,7 +84,7 @@
                     <h4 class="text-center">Pinewood Pallets</h4>
                     <img src="assets/imgs/products/Pine-Wood-Pallets.webp" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center mt-3">
-                        <a href="pinewoodPallet.php" style="text-decoration:none">
+                        <a href="pinewoodpallet.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">
@@ -103,7 +103,7 @@
                     <h4 class="text-center">Eucalyptus Pallets</h4>
                     <img src="assets/imgs/products/Eucalyptus-Pallet.webp" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center mt-3">
-                        <a href="E-pallet.php" style="text-decoration:none">
+                        <a href="e-pallet.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">

@@ -86,7 +86,7 @@ $footerWhatsapp = strlen($footerPhone) === 10 ? '91' . $footerPhone : ltrim($foo
                 <li><a href="blogs">Blogs</a></li>
                 <li><a href="contact">Contact Us</a></li>
                 <!-- <li><a href="admin/login.php" target="_blank">Admin Login</a></li> -->
-                <li><a href="assets/imgs/catalogue/SKN Brochure new 2024 new (1).pdf">Catalogue</a></li>
+                <li><a href="assets/imgs/catalogue/skn-brochure.pdf">Catalogue</a></li>
             </ul>
         </div>
 

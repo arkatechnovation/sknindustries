@@ -23,7 +23,7 @@ if (isset($_POST['categories_insert'])) {
     $metakeyword = $_POST['metakeyword'];
     $metadescription = $_POST['metadescription'];
     $metatitle = $_POST['metatitle'];
-    $canonical_url = $_POST['canonical_url'];
+    $canonical_url = strtolower(trim($_POST['canonical_url']));
     $description = $_POST['description'];
     $timestamp = time();
     $date = date('Y-M-d', $timestamp); // MySQL date format
@@ -44,12 +44,13 @@ if (isset($_POST['categories_insert'])) {
 
 
     // Use prepared statement to prevent SQL injection
-    $ins = mysqli_prepare($con, "INSERT INTO pro_categories (cat_name, image, metakeyword, metadescription, metatitle, canonical_url, date, description, slug_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $url = ltrim($slug, '/');
+    $ins = mysqli_prepare($con, "INSERT INTO pro_categories (cat_name, cat_url, image, metakeyword, metadescription, metatitle, canonical_url, date, description, slug_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
     if (!$ins) {
         echo "<script>alert('DB prepare failed for categories'); window.location.href='product-detail';</script>";
         exit;
     }
-    mysqli_stmt_bind_param($ins, "sssssssss", $new_cat, $e2, $metakeyword, $metadescription, $metatitle, $canonical_url, $date, $description, $slug);
+    mysqli_stmt_bind_param($ins, "ssssssssss", $new_cat, $url, $e2, $metakeyword, $metadescription, $metatitle, $canonical_url, $date, $description, $slug);
 
     // Check if the prepared statement is successful
     if (mysqli_stmt_execute($ins)) {
@@ -106,7 +107,7 @@ if (isset($_POST['product_insert'])) {
      $metakeyword = $_POST['metakeyword'] ?? '';
      $metadescription = $_POST['metadescription'] ?? '';
      $metatitle = $_POST['metatitle'] ?? '';
-     $canonical_url = $_POST['canonical_url'] ?? '';
+     $canonical_url = strtolower(trim($_POST['canonical_url'] ?? ''));
      $image_alt = trim(preg_replace('/\s+/', ' ', (string) ($_POST['image_alt'] ?? '')));
      if ($image_alt === '') {
          $image_alt = $product_name;
@@ -124,12 +125,13 @@ if (isset($_POST['product_insert'])) {
     $slug = '/' . str_replace(' ', '-', strtolower($product_name));
 
     // Prepare the SQL statement to prevent SQL injection
+    $url = ltrim($slug, '/');
     $ins = mysqli_prepare($con, "INSERT INTO product (catid, product_name, product_url, image1, image_alt, metakeyword, metadescription, metatitle, canonical_url, date, description, slug_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
     if (!$ins) {
         echo "<script>alert('DB prepare failed for product'); window.location.href='product-detail';</script>";
         exit;
     }
-    mysqli_stmt_bind_param($ins, "isssssssssss", $catid, $product_name, $product_name, $image1, $image_alt, $metakeyword, $metadescription, $metatitle, $canonical_url, $date, $description, $slug);
+    mysqli_stmt_bind_param($ins, "isssssssssss", $catid, $product_name, $url, $image1, $image_alt, $metakeyword, $metadescription, $metatitle, $canonical_url, $date, $description, $slug);
 
     // Execute the insert statement
     if (mysqli_stmt_execute($ins)) {

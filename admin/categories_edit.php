@@ -22,7 +22,7 @@ if (isset($_POST['categories_update'])) {
     $metakeyword = $_POST['metakeyword'] ?? ''; // Corrected key
     $metadescription = $_POST['metadescription'] ?? ''; // Corrected key
     $metatitle = $_POST['metatitle'] ?? ''; // Corrected key
-    $canonical_url = $_POST['canonical_url'] ?? ''; // Corrected key
+    $canonical_url = strtolower(trim($_POST['canonical_url'] ?? '')); // Corrected key
     $description = $_POST['description'] ?? '';
     $timestamp = time();
     $a5 = date('Y-m-d', $timestamp); // Correct MySQL date format
@@ -64,12 +64,12 @@ if (isset($_POST['categories_update'])) {
     // Prepare the SQL statement
     if (empty($e2)) {
         // No image uploaded, update without the image field
-        $upd = mysqli_prepare($con, "UPDATE pro_categories SET cat_name = ?, metakeyword = ?, metadescription = ?, metatitle = ?, canonical_url = ?, date = ?, slug_url = ?, description = ? WHERE catid = ?");
+        $upd = mysqli_prepare($con, "UPDATE pro_categories SET cat_name = ?, metakeyword = ?, metadescription = ?, metatitle = ?, canonical_url = ?, date = ?, slug_url = ?, cat_url = TRIM(LEADING '/' FROM slug_url), description = ? WHERE catid = ?");
         mysqli_stmt_bind_param($upd, "ssssssssi", $cat_name_safe, $metakeyword_safe, $metadescription_safe, $metatitle_safe, $canonical_url, $a5, $slug_safe, $description_safe, $catid);
     } else {
         // Image uploaded, include image field in the update query
         $image_name_safe = mysqli_real_escape_string($con, $e2); // Escape image name
-        $upd = mysqli_prepare($con, "UPDATE pro_categories SET cat_name = ?, image = ?, metakeyword = ?, metadescription = ?, metatitle = ?, canonical_url = ?, date = ?, description = ?, slug_url = ? WHERE catid = ?");
+        $upd = mysqli_prepare($con, "UPDATE pro_categories SET cat_name = ?, image = ?, metakeyword = ?, metadescription = ?, metatitle = ?, canonical_url = ?, date = ?, description = ?, slug_url = ?, cat_url = TRIM(LEADING '/' FROM slug_url) WHERE catid = ?");
         mysqli_stmt_bind_param($upd, "sssssssssi", $cat_name_safe, $image_name_safe, $metakeyword_safe, $metadescription_safe, $metatitle_safe, $canonical_url, $a5, $description_safe, $slug_safe, $catid);
     }
 

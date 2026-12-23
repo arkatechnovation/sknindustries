@@ -211,7 +211,7 @@ if ($productMenuQuery) {
             <?php } ?>
           </datalist>
         </form>
-        <a class="site-header__catalogue laptop" href="assets/imgs/catalogue/SKN Brochure new 2024 new (1).pdf">
+        <a class="site-header__catalogue laptop" href="assets/imgs/catalogue/skn-brochure.pdf">
           <i class="fa-solid fa-file-arrow-down"></i>
           <span>Catalogue</span>
         </a>
@@ -244,7 +244,7 @@ if ($productMenuQuery) {
       <?php } ?>
       <li><a href="blogs">BLOGS</a></li>
       <li><a href="contact">CONTACT US</a></li>
-      <li><a href="assets/imgs/catalogue/SKN Brochure new 2024 new (1).pdf">CATALOGUE</a></li>
+      <li><a href="assets/imgs/catalogue/skn-brochure.pdf">CATALOGUE</a></li>
       <li><a href="contact">ENQUIRY</a></li>
     </ul>
   </div>

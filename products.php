@@ -133,13 +133,13 @@
                                 <div>
                                     <ul class="container">
                                         <div class="row">
-                                            <a href="plywoodPallet.php" style="color:#000" class="col-6">
+                                            <a href="plywoodpallet.php" style="color:#000" class="col-6">
                                                 <li><b>Plywood Pallets</b></li>
                                             </a>
-                                            <a href="pinewoodPallet.php" style="color:#000" class="col-6">
+                                            <a href="pinewoodpallet.php" style="color:#000" class="col-6">
                                                 <li><b>Pinewood Pallets</b></li>
                                             </a>
-                                            <a href="E-pallet.php" style="color:#000" class="col-6">
+                                            <a href="e-pallet.php" style="color:#000" class="col-6">
                                                 <li><b>Eucalyptus Pallets</b></li>
                                             </a>
                                         </div>
@@ -175,13 +175,13 @@
                                 <div>
                                     <ul class="container">
                                         <div class="row">
-                                            <a href="cfb-Box.php" style="color:#000" class="col-6">
+                                            <a href="cfb-box.php" style="color:#000" class="col-6">
                                                 <li><b>Custimized CFB Box</b></li>
                                             </a>
-                                            <a href="plywoodBox.php" style="color:#000" class="col-6">
+                                            <a href="plywoodbox.php" style="color:#000" class="col-6">
                                                 <li><b>Plywood Boxes</b></li>
                                             </a>
-                                            <a href="pinewoodBox.php" style="color:#000" class="col-6">
+                                            <a href="pinewoodbox.php" style="color:#000" class="col-6">
                                                 <li><b>Pinewood Boxes</b></li>
                                             </a>
                                             <a href="e-s-boxes.php" style="color:#000" class="col-6">
@@ -344,7 +344,7 @@
                                     loads, resistant to moisture, and cost-effective, making it widely used in shipping,
                                     logistics, and packaging industries.</p>
 
-                                    <a href="PP-straps.php">
+                                    <a href="pp-straps.php">
                                         <button class="frm-btn">View Products</button>
                                     </a>
                               
@@ -400,13 +400,13 @@
                                 <div>
                                     <ul class="container">
                                         <div class="row">
-                                            <a href="PVCsf.php" style="color:#000" class="col-6">
+                                            <a href="pvcsf.php" style="color:#000" class="col-6">
                                                 <li><b>PVC Shrink Film</b></li>
                                             </a>
-                                            <a href="LDsf.php" style="color:#000" class="col-6">
+                                            <a href="ldsf.php" style="color:#000" class="col-6">
                                                 <li><b>LD Shrink Film</b></li>
                                             </a>
-                                            <a href="POFsf.php" style="color:#000" class="col-6">
+                                            <a href="pofsf.php" style="color:#000" class="col-6">
                                                 <li><b>POF Shrink Film</b></li>
                                             </a>
                                         </div>
@@ -490,7 +490,7 @@
                                             <a href="angleedgeboard.php" style="color:#000" class="col-6">
                                                 <li><b>Angle Edge Board</b></li>
                                             </a>
-                                            <a href="EPEroll.php" style="color:#000" class="col-6">
+                                            <a href="eperoll.php" style="color:#000" class="col-6">
                                                 <li><b>EPE Foam Roll</b></li>
                                             </a>
                                             <a href="dunnage.php" style="color:#000" class="col-6">
@@ -559,11 +559,11 @@
                                 <div>
                                     <ul class="container">
                                         <div class="row">
-                                            <a href="Tape-1.php" style="color:#000" class="col-6">
+                                            <a href="tape-1.php" style="color:#000" class="col-6">
                                                 <li><b>Transparent Bopp Tape</b>
                                                 </li>
                                             </a>
-                                            <a href="BTape-2.php" style="color:#000" class="col-6">
+                                            <a href="btape-2.php" style="color:#000" class="col-6">
                                                 <li><b>Brown Bopp Tape</b></li>
                                             </a>
                                         </div>

@@ -65,7 +65,7 @@
                     <h4 class="text-center">Custimized CFB Box</h4>
                     <img src="assets/imgs/wooden boxes/Frame 126 (4).png" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center my-2">
-                        <a href="cfb-Box.php" style="text-decoration:none">
+                        <a href="cfb-box.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">
@@ -84,7 +84,7 @@
                     <h4 class="text-center">Pinewood Boxes</h4>
                     <img src="assets/imgs/wooden boxes/Frame 131 (5).png" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center my-2">
-                        <a href="pinewoodBox.php" style="text-decoration:none">
+                        <a href="pinewoodbox.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">
@@ -208,7 +208,7 @@
                     <h4 class="text-center">Plywood Boxes</h4>
                     <img src="assets/imgs/wooden boxes/Frame 125 (2).jpg" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center my-2">
-                        <a href="plywoodBox.php" style="text-decoration:none">
+                        <a href="plywoodbox.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">

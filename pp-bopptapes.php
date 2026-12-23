@@ -63,7 +63,7 @@
                     <h4 class="text-center">Transparent Bopp Tape</h4>
                     <img src="assets/imgs/product2/Frame 117 (7).png" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center">
-                        <a href="Tape-1.php" style="text-decoration:none">
+                        <a href="tape-1.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">
@@ -82,7 +82,7 @@
                     <h4 class="text-center">Brown Bopp Tape</h4>
                     <img src="assets/imgs/product2/Frame 129 (4).png" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center">
-                        <a href="BTape-2.php" style="text-decoration:none">
+                        <a href="btape-2.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">

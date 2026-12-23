@@ -64,7 +64,7 @@
                     <h4 class="text-center">PVC Shrink Film</h4>
                     <img src="assets/imgs/pck-services/Frame 131 (6).png" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center">
-                        <a href="PVCsf.php" style="text-decoration:none">
+                        <a href="pvcsf.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">
@@ -83,7 +83,7 @@
                     <h4 class="text-center">LD Shrink Film</h4>
                     <img src="assets/imgs/pck-services/Frame 130 (9).png" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center">
-                        <a href="LDsf.php" style="text-decoration:none">
+                        <a href="ldsf.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">
@@ -102,7 +102,7 @@
                     <h4 class="text-center">POF Shrink Film</h4>
                     <img src="assets/imgs/pck-services/Frame 129 (6).png" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center">
-                        <a href="POFsf.php" style="text-decoration:none">
+                        <a href="pofsf.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">

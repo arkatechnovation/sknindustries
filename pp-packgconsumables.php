@@ -84,7 +84,7 @@
                     <h4 class="text-center">EPE Foam Roll</h4>
                     <img src="assets/imgs/pck-services/Frame 130 (4).png" alt="Skn industries" width="100%">
                     <div class="d-flex justify-content-center">
-                        <a href="EPEroll.php" style="text-decoration:none">
+                        <a href="eperoll.php" style="text-decoration:none">
                             <button class="frm-btn mx-2">Read More</button>
                         </a>
                         <div class="py-0">
