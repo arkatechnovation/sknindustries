@@ -2,6 +2,7 @@
 <?php 
 include "./admin/config/db.php";
 require_once __DIR__ . '/includes/seo-404.php';
+require_once __DIR__ . '/includes/content-links.php';
 // Check if the slug is present
 $incomingSlug = $_GET['slug'] ?? ($_SERVER['PATH_INFO'] ?? '');
 
@@ -26,7 +27,7 @@ if ($incomingSlug !== '') {
     $cat_id = $row['catid'];  // The correct variable name is $cat_id
     $image = $row['image'];
     $cat_url1 = $row['cat_url'];
-    $description = $row['description'];
+    $description = skn_content_links($row['description']);
     $metakeyword = $row['metakeyword'];
     $metadescription = $row['metadescription'];
     $metatitle = $row['metatitle'];

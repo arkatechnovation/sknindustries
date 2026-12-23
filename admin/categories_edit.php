@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config/session-security.php';
+require_once __DIR__ . '/../includes/content-links.php';
 skn_admin_require_session();
 
 $edit2id = $_REQUEST['catid'];
@@ -23,7 +24,7 @@ if (isset($_POST['categories_update'])) {
     $metadescription = $_POST['metadescription'] ?? ''; // Corrected key
     $metatitle = $_POST['metatitle'] ?? ''; // Corrected key
     $canonical_url = strtolower(trim($_POST['canonical_url'] ?? '')); // Corrected key
-    $description = $_POST['description'] ?? '';
+    $description = skn_content_links($_POST['description'] ?? '');
     $timestamp = time();
     $a5 = date('Y-m-d', $timestamp); // Correct MySQL date format
 
@@ -55,7 +56,7 @@ if (isset($_POST['categories_update'])) {
 
     // Escape inputs to prevent SQL injection
     $cat_name_safe = mysqli_real_escape_string($con, $new_cat);
-    $description_safe = trim($_POST['description']);
+    $description_safe = trim($description);
     $slug_safe = mysqli_real_escape_string($con, $slug);
     $metakeyword_safe = mysqli_real_escape_string($con, $metakeyword);
     $metadescription_safe = mysqli_real_escape_string($con, $metadescription);

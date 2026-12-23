@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config/session-security.php';
+require_once __DIR__ . '/../includes/content-links.php';
 skn_admin_require_session();
 require_once __DIR__ . '/includes/image-upload.php';
 
@@ -21,7 +22,7 @@ if (isset($_POST['blog_insert'])) {
     $meta_keyword = $_POST['meta_keyword'] ?? '';
     $canonical_url = strtolower(trim($_POST['canonical_url'] ?? ''));
     $slug_url = strtolower(trim($_POST['slug_url'] ?? ''));
-    $description = $_POST['description'] ?? '';
+    $description = skn_content_links($_POST['description'] ?? '');
     $location = __DIR__ . "/../blog/images/";
     $safeImageName = '';
 

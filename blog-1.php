@@ -1,6 +1,7 @@
 <?php 
 include "./admin/config/db.php";
 require_once __DIR__ . '/includes/seo-404.php';
+require_once __DIR__ . '/includes/content-links.php';
 
 if (!function_exists('skn_site_url')) {
     function skn_site_url($path = '')
@@ -72,7 +73,7 @@ if ($incomingSlug !== '') {
    $meta_description = $row['meta_description'];
    $meta_title = $row['meta_title'];
    $canonical_url = $row['canonical_url'];
-   $description = $row['description'];
+   $description = skn_content_links($row['description']);
    $admin_name = $row['admin_name'];
    $date = $row['date'];
    $title = htmlspecialchars($row['title']);

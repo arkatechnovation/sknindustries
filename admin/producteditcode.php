@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config/session-security.php';
+require_once __DIR__ . '/../includes/content-links.php';
 skn_admin_require_session();
 require_once __DIR__ . '/includes/image-upload.php';
 
@@ -37,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     $timestamp = time();
     $a5 = date('Y-M-d', $timestamp);
-    $description = $_POST['description'];
+    $description = skn_content_links($_POST['description']);
 
     function createSlug($estring)
     {

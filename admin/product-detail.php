@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config/session-security.php';
+require_once __DIR__ . '/../includes/content-links.php';
 skn_admin_require_session();
 ob_start();
 include 'config/db.php';
@@ -24,7 +25,7 @@ if (isset($_POST['categories_insert'])) {
     $metadescription = $_POST['metadescription'];
     $metatitle = $_POST['metatitle'];
     $canonical_url = strtolower(trim($_POST['canonical_url']));
-    $description = $_POST['description'];
+    $description = skn_content_links($_POST['description']);
     $timestamp = time();
     $date = date('Y-M-d', $timestamp); // MySQL date format
     $location = "../product/images/";
@@ -114,7 +115,7 @@ if (isset($_POST['product_insert'])) {
      }
     $timestamp = time();
     $date = date('Y-m-d', $timestamp); // Correct MySQL date format
-    $description = $_POST['description'] ?? '';
+    $description = skn_content_links($_POST['description'] ?? '');
 
     // Check the database connection
     if (!$con) {

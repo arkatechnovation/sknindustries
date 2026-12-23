@@ -3,6 +3,7 @@
 
 include "./admin/config/db.php";
 require_once __DIR__ . '/includes/seo-404.php';
+require_once __DIR__ . '/includes/content-links.php';
 $proid = 0;
 $catid = 0;
 $product_name = '';
@@ -56,7 +57,7 @@ if ($incomingSlug !== '') {
         $images222 = !empty($row['image1']) ? explode(",", $row['image1']) : [];
         $date = $row['date'] ?? '';
         $product_url = $row['product_url'] ?? ($row['product_name'] ?? '');
-        $description = $row['description'] ?? '';
+        $description = skn_content_links($row['description'] ?? '');
         $image_alt = $row['image_alt'] ?? '';
         $metakeyword = $row['metakeyword'] ?? '';
         $metadescription = $row['metadescription'] ?? '';
