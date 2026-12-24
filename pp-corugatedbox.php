@@ -68,11 +68,8 @@ if ($incomingSlug !== '') {
     <link rel="icon" type="image/png" href="assets/imgs/logos/favicon.png">
     <link rel="shortcut icon" href="assets/imgs/logos/favicon.png">
     <link rel="apple-touch-icon" href="assets/imgs/logos/favicon.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <?php if (!empty($canonical_url)) { ?>
     <link rel="canonical" href="https://www.sknindustries.com/<?php echo htmlspecialchars($canonical_url); ?>" />
     <?php } else { ?>
@@ -181,7 +178,7 @@ if ($incomingSlug !== '') {
                                             Read More
                                             <i class="fa-solid fa-arrow-right"></i>
                                         </a>
-                                        <button type="button" data-toggle="modal" data-target="#modal<?php echo $proid; ?>">
+                                        <button type="button" data-bs-toggle="modal" data-bs-target="#modal<?php echo $proid; ?>">
                                             Send Inquiry
                                         </button>
                                     </div>
@@ -200,7 +197,7 @@ if ($incomingSlug !== '') {
             <div class="modal-header" style="background:#2A3695; color:#fff;">
                 <h5 class="modal-title" id="modalTitle<?php echo $proid; ?>">Enquiry Form</h5>
 
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"
                         style="background:white; color:#2A3695; border-radius:50%; width:32px; height:32px; border:1px solid white; font-size:22px;">
                     &times;
                 </button>
@@ -279,7 +276,7 @@ if ($incomingSlug !== '') {
 
                     <!-- Buttons -->
                     <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-                        <button type="button" data-dismiss="modal"
+                        <button type="button" data-bs-dismiss="modal"
                                 style="padding:7px 18px; border-radius:5px; border:1px solid #2A3695;
                                        background:white; color:#2A3695;">
                             Close
@@ -337,9 +334,9 @@ document.addEventListener("DOMContentLoaded", function(){
     <?php include 'includes/footer.php' ?>
     <script>
         window.onProductRecaptchaLoad = function () {};
-        $(document).on('shown.bs.modal', '.modal', function () {
+        document.addEventListener('shown.bs.modal', function (event) {
             if (typeof grecaptcha === 'undefined') return;
-            var target = this.querySelector('.product-recaptcha');
+            var target = event.target.querySelector('.product-recaptcha');
             if (!target) return;
             if (!target.dataset.widgetId) {
                 target.dataset.widgetId = grecaptcha.render(target.id, { sitekey: target.dataset.sitekey });
@@ -349,48 +346,6 @@ document.addEventListener("DOMContentLoaded", function(){
         });
     </script>
     <script src="https://www.google.com/recaptcha/api.js?onload=onProductRecaptchaLoad&render=explicit" async defer></script>
-    <script>
-        $(document).ready(function () {
-            $("#toggle").click(function () {
-                $(".main").toggleClass("open");
-            });
-
-            $(".closebtn").click(function () {
-                $(".main").removeClass("open");
-            });
-        });
-    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"></script>
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script>
-        const progressCircle = document.querySelector(".autoplay-progress svg");
-        const progressContent = document.querySelector(".autoplay-progress span");
-        var swiper = new Swiper(".mySwiper", {
-            spaceBetween: 30,
-            centeredSlides: true,
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-            on: {
-                autoplayTimeLeft(s, time, progress) {
-                    progressCircle.style.setProperty("--progress", 1 - progress);
-                    progressContent.textContent = `${Math.ceil(time / 1000)}s`;
-                },
-            },
-        });
-    </script>
 </body>
 </html>

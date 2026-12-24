@@ -103,8 +103,6 @@ if ($incomingSlug !== '') {
     <?php } ?>
     <link rel="stylesheet" href="assets/css/responsive.css" />
     <link rel="stylesheet" href="assets/css/styles.css" />
-    <!-- Link Swiper's CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
     <!-- bootsratp css -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -115,10 +113,6 @@ if ($incomingSlug !== '') {
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <!-- jquery cdn -->
-    <script src="https://code.jquery.com/jquery-3.7.1.js"
-        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <style>
         .product-description {
             color: #172033;
@@ -312,7 +306,7 @@ if ($incomingSlug !== '') {
                 <span class="product-detail-eyebrow">SKN Industries</span>
                 <h1><?= htmlspecialchars($displayProductName) ?></h1>
                 <div class="product-detail-hero__actions">
-                    <button type="button" class="product-detail-primary-btn" data-toggle="modal" data-target="#exampleModalCenter">
+                    <button type="button" class="product-detail-primary-btn" data-bs-toggle="modal" data-bs-target="#exampleModalCenter">
                         Send Inquiry
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
@@ -351,7 +345,7 @@ if ($incomingSlug !== '') {
                     <div><i class="fa-solid fa-check"></i> Industrial-grade packaging</div>
                     <div><i class="fa-solid fa-check"></i> Fast enquiry response</div>
                 </div>
-                <button type="button" class="product-detail-primary-btn" data-toggle="modal" data-target="#exampleModalCenter">
+                <button type="button" class="product-detail-primary-btn" data-bs-toggle="modal" data-bs-target="#exampleModalCenter">
                     Request Quote
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
@@ -428,7 +422,7 @@ if ($incomingSlug !== '') {
             <div class="modal-header" style="background:#2A3695; color:#fff; padding:10px 15px;">
                 <h5 class="modal-title" style="font-weight:600;">Enquiry Form</h5>
 
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"
                         style="background:white; color:#2A3695; border-radius:50%; width:32px; height:32px; 
                                text-align:center; border:1px solid white; font-size:22px; line-height:18px;
                                display:flex; justify-content:center; align-items:center; cursor:pointer;" 
@@ -517,7 +511,7 @@ if (!empty($images222)) {
                     <!-- Footer Buttons -->
                     <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
                         
-                        <button type="button" data-dismiss="modal"
+                        <button type="button" data-bs-dismiss="modal"
                             style="padding:7px 18px; border-radius:5px; border:1px solid #2A3695; background:white; color:#2A3695;
                                    font-weight:500; transition:0.3s; cursor:pointer;"
                             onmouseover="this.style.background='#2A3695'; this.style.color='white';"
@@ -540,7 +534,7 @@ if (!empty($images222)) {
 
     <script>
         window.onProductRecaptchaLoad = function () {};
-        $(document).on('shown.bs.modal', '#exampleModalCenter', function () {
+        document.querySelector('#exampleModalCenter').addEventListener('shown.bs.modal', function () {
             if (typeof grecaptcha === 'undefined') return;
             var el = document.getElementById('recaptcha-corrugatedBox');
             if (!el) return;
@@ -553,162 +547,11 @@ if (!empty($images222)) {
     </script>
     <script src="https://www.google.com/recaptcha/api.js?onload=onProductRecaptchaLoad&render=explicit" async defer></script>
 
-    <script>
-        $(document).ready(function () {
-            $("#toggle").click(function () {
-                $(".main").toggleClass("open");
-            });
-        });
-
-        $(document).ready(function () {
-            $(".closebtn").click(function () {
-                $(".main").removeClass("open");
-            });
-        });
-    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
         crossorigin="anonymous"></script>
 
-    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
-        integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"
-        integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-        crossorigin="anonymous"></script>
-
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-    <!-- Initialize Swiper -->
-    <script>
-        const progressCircle = document.querySelector(".autoplay-progress svg");
-        const progressContent = document.querySelector(".autoplay-progress span");
-        var swiper = new Swiper(".mySwiper", {
-            spaceBetween: 30,
-            centeredSlides: true,
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-            on: {
-                autoplayTimeLeft(s, time, progress) {
-                    progressCircle.style.setProperty("--progress", 1 - progress);
-                    progressContent.textContent = `${Math.ceil(time / 1000)}s`;
-                },
-            },
-        });
-    </script>
-
-    <script>
-        var swiper = new Swiper(".mySwiper1", {
-            spaceBetween: 20,
-            centeredSlides: true,
-            autoplay: {
-                delay: 1000,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-            breakpoints: {
-                640: {
-                    slidesPerView: 3,
-                },
-                768: {
-                    slidesPerView: 4,
-                },
-                1024: {
-                    slidesPerView: 7,
-                },
-            },
-        });
-    </script>
-
-    <script>
-        var swiper = new Swiper(".mySwiper2", {
-            spaceBetween: 30,
-            centeredSlides: true,
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-        });
-    </script>
-
-    <script>
-        var swiper = new Swiper(".mySwiper3", {
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-            breakpoints: {
-                640: {
-                    slidesPerView: 2,
-                },
-                768: {
-                    slidesPerView: 3,
-                },
-                1024: {
-                    slidesPerView: 4,
-                },
-            },
-        });
-    </script>
-    <script>
-        var swiper = new Swiper(".mySwiper4", {
-            spaceBetween: 30,
-            centeredSlides: true,
-            autoplay: {
-                delay: 2000,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-            breakpoints: {
-                640: {
-                    slidesPerView: 7,
-                },
-                768: {
-                    slidesPerView: 8,
-                },
-                1024: {
-                    slidesPerView: 9,
-                },
-            },
-        });
-    </script>
 </body>
 
 </html>

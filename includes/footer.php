@@ -187,7 +187,7 @@ $footerWhatsapp = strlen($footerPhone) === 10 ? '91' . $footerPhone : ltrim($foo
             style="border-radius:10px; overflow:hidden; box-shadow:0px 0px 10px rgba(0,0,0,0.2);">
             <div class="modal-header" style="background:#2A3695; color:#fff; padding:10px 15px;">
                 <h5 class="modal-title" id="footerEnquiryModalTitle" style="font-weight:600;">Enquiry Form</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="background:white; color:#2A3695; border-radius:50%; width:32px; height:32px;
+                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="background:white; color:#2A3695; border-radius:50%; width:32px; height:32px;
                     text-align:center; border:1px solid white; font-size:22px; line-height:18px;
                     display:flex; justify-content:center; align-items:center; cursor:pointer;"
                     onmouseover="this.style.background='#fff'; this.style.color='#2A3695';"
@@ -239,7 +239,7 @@ $footerWhatsapp = strlen($footerPhone) === 10 ? '91' . $footerPhone : ltrim($foo
                             data-sitekey="<?php echo htmlspecialchars(RECAPTCHA_SITE_KEY, ENT_QUOTES); ?>"></div>
                     </div>
                     <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-                        <button type="button" data-dismiss="modal" style="padding:7px 18px; border-radius:5px; border:1px solid #2A3695; background:white; color:#2A3695;
+                        <button type="button" data-bs-dismiss="modal" style="padding:7px 18px; border-radius:5px; border:1px solid #2A3695; background:white; color:#2A3695;
                             font-weight:500; transition:0.3s; cursor:pointer;"
                             onmouseover="this.style.background='#2A3695'; this.style.color='white';"
                             onmouseout="this.style.background='white'; this.style.color='#2A3695';">
@@ -294,11 +294,7 @@ $footerWhatsapp = strlen($footerPhone) === 10 ? '91' . $footerPhone : ltrim($foo
         }
     }
 
-    if (window.jQuery) {
-        jQuery(function ($) {
-            $("#footerEnquiryModal").on("shown.bs.modal", sknRenderFooterRecaptcha);
-        });
-    }
+    document.getElementById('footerEnquiryModal').addEventListener('shown.bs.modal', sknRenderFooterRecaptcha);
 
     function sknFooterEmail(e) {
         var email = "<?= htmlspecialchars($footerContact['email1']) ?>";

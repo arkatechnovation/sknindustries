@@ -182,7 +182,7 @@ if ($productMenuQuery) {
             <div class="site-header__dropdown-grid">
               <?php foreach ($productMenuItems as $item) { ?>
                 <a href="<?= htmlspecialchars($item['url']) ?>" class="site-header__product-card">
-                  <img src="<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['label']) ?>">
+                  <img loading="lazy" decoding="async" src="<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['label']) ?>">
                   <span><?= htmlspecialchars($item['label']) ?></span>
                 </a>
               <?php } ?>
@@ -237,7 +237,7 @@ if ($productMenuQuery) {
       <?php foreach ($productMenuItems as $item) { ?>
         <li class="site-mobile-nav__product">
           <a href="<?= htmlspecialchars($item['url']) ?>">
-            <img src="<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['label']) ?>">
+            <img loading="lazy" decoding="async" src="<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['label']) ?>">
             <span><?= htmlspecialchars($item['label']) ?></span>
           </a>
         </li>

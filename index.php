@@ -30,7 +30,6 @@ if (isset($_GET['b'])) {
   <link rel="apple-touch-icon" href="assets/imgs/logos/favicon.png">
   <link rel="stylesheet" href="assets/css/responsive.css" />
   <link rel="stylesheet" href="assets/css/styles.css?v=<?= filemtime(__DIR__ . '/assets/css/styles.css') ?>" />
-  <!-- Link Swiper's CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
   <!-- bootsratp css -->
@@ -42,10 +41,6 @@ if (isset($_GET['b'])) {
     integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <!-- jquery cdn -->
-  <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
-    crossorigin="anonymous"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
   <link rel="canonical" href="https://www.sknindustries.com/" />
   <meta name="google-site-verification" content="vBhIk_Pvf-bebGgL1iMNZFUzkxBbna9DPIqlStK1USY" />
   <script>(function (w, d, s, l, i) {
@@ -257,8 +252,8 @@ if (isset($_GET['b'])) {
             $select = "SELECT * FROM slider ORDER BY CASE WHEN sort_order > 0 THEN 0 ELSE 1 END, sort_order ASC, id DESC";
             $row = mysqli_query($con, $select);
             $hasSlides = false;
-            $defaultDesktopBanner = 'assets/imgs/banners/home-page-1 (1).png';
-            $defaultMobileBanner = 'assets/imgs/banners/home-page-1 (1).png';
+            $defaultDesktopBanner = 'assets/imgs/banners/home-page-1 (1).webp';
+            $defaultMobileBanner = 'assets/imgs/banners/home-page-1 (1).webp';
             $resolveHomeBanner = function ($image, $fallback) {
               $image = trim((string) $image);
 
@@ -294,6 +289,7 @@ if (isset($_GET['b'])) {
             };
 
             while ($row && $print = mysqli_fetch_assoc($row)) {
+              $firstSlide = !$hasSlides;
               $hasSlides = true;
               $desktopBanner = $resolveHomeBanner($print['image'] ?? '', $defaultDesktopBanner);
               $mobileBanner = $resolveHomeBanner($print['image_mobile'] ?? '', $desktopBanner);
@@ -305,7 +301,7 @@ if (isset($_GET['b'])) {
                 <picture>
                   <source media="(max-width: 767px)" srcset="<?= htmlspecialchars($mobileBanner, ENT_QUOTES, 'UTF-8') ?>">
                   <img src="<?= htmlspecialchars($desktopBanner, ENT_QUOTES, 'UTF-8') ?>" alt="skn industries"
-                    width="1920" height="620" fetchpriority="high" />
+                    width="1920" height="620" <?= $firstSlide ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"' ?> />
                 </picture>
               </div>
               <?php
@@ -419,10 +415,15 @@ if (isset($_GET['b'])) {
       <p>Quality Products. Reliable Performance.</p>
     </div>
     <div class="home-full-width-video__media">
-      <video autoplay muted controls loop playsinline preload="metadata" aria-label="SKN Industries presentation">
+      <video muted controls loop playsinline preload="none" poster="assets/imgs/homepage/about-skn.webp" aria-label="SKN Industries presentation">
         <source src="assets/vedio/21.mp4" type="video/mp4">
         Your browser does not support this video. <a href="assets/vedio/21.mp4">Watch the video</a>.
       </video>
+      <script>
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          document.currentScript.previousElementSibling.autoplay = true;
+        }
+      </script>
     </div>
   </section>
 
@@ -474,7 +475,7 @@ if (isset($_GET['b'])) {
           <a class="home-product-card" href="<?= htmlspecialchars(skn_site_url('product-details-' . $slug_path)) ?>"
             style="--gallery-delay: <?= (int) $delay ?>ms;">
             <figure>
-              <img src="<?= htmlspecialchars($image_src) ?>" alt="<?= htmlspecialchars($image_alt) ?>">
+              <img loading="lazy" decoding="async" src="<?= htmlspecialchars($image_src) ?>" alt="<?= htmlspecialchars($image_alt) ?>">
             </figure>
             <div class="home-product-card__body">
               <h4><?= htmlspecialchars($new_name) ?></h4>
@@ -486,7 +487,7 @@ if (isset($_GET['b'])) {
           </a>
         <?php } ?>
         <a class="home-product-poster" href="<?= htmlspecialchars(skn_site_url('products')) ?>" aria-label="Show all products">
-          <img src="assets/imgs/homepage/all-products-poster-v2.png" width="1536" height="1024"
+          <img loading="lazy" decoding="async" src="assets/imgs/homepage/all-products-poster-v2.webp" width="1536" height="1024"
             alt="Packaging for every possibility. Boxes, pallets, films and tapes. Show all products.">
         </a>
       </div>
@@ -500,7 +501,7 @@ if (isset($_GET['b'])) {
       <div class="company-profile-section__grid">
         <div class="company-profile-section__media reveal-slide reveal-slide--left">
           <div class="company-profile-section__image-card">
-            <img src="assets/imgs/homepage/about-skn.png" alt="Industrial packaging pallets at SKN Industries">
+            <img loading="lazy" decoding="async" src="assets/imgs/homepage/about-skn.webp" alt="Industrial packaging pallets at SKN Industries">
             <div class="company-profile-section__image-copy">
               <strong>From Packaging Today to a Better Tomorrow</strong>
               <span>Sustainable Packaging Solutions</span>
@@ -808,7 +809,7 @@ if (isset($_GET['b'])) {
     <div class="container-fluid py-0 i-bg my-0">
       <div class="row">
         <div class="col-lg-5 mr-2">
-          <img src="assets/imgs/creative2/2-image (3).png" alt="skn industries" width="95%" class="ind-img">
+          <img loading="lazy" decoding="async" src="assets/imgs/creative2/2-image (3).webp" alt="skn industries" width="95%" class="ind-img">
         </div>
         <div class="col-lg-7 justify-content-center py-5">
           <h3> SOURCE OF INDUSTRIAL SUPPLIES</h3>
@@ -862,7 +863,7 @@ if (isset($_GET['b'])) {
         while ($print = mysqli_fetch_assoc($row)) {
           ?>
           <div class="partner-card">
-            <img src="./admin/home/<?= $print['image'] ?>" alt="SKN Industries partner" />
+            <img loading="lazy" decoding="async" src="./admin/home/<?= $print['image'] ?>" alt="SKN Industries partner" />
           </div>
           <?php
         } ?>
@@ -882,7 +883,7 @@ if (isset($_GET['b'])) {
 
             <div class="py-3" style="color: #000 !important;">
              
-              <button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#exampleModalCenter">
+              <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#exampleModalCenter">
                 Send Inquiry
               </button>
             </div>
@@ -911,7 +912,7 @@ if (isset($_GET['b'])) {
 
         </div>
         <div class="col-lg-4">
-          <img src="assets/imgs/creative2/WhatsApp-Image-2024-09-30-at-11.png" alt="skn industries" width="80%">
+          <img loading="lazy" decoding="async" src="assets/imgs/creative2/WhatsApp-Image-2024-09-30-at-11.png" alt="skn industries" width="80%">
         </div>
       </div>
     </div>
@@ -1036,21 +1037,21 @@ if (isset($_GET['b'])) {
     <div class="container-fluid">
       <div class="row g-3">
         <div class="col-lg-4 o-text">
-          <img src="assets/imgs/creatives/durable-stock-1.jpg" alt="skn industries" class="img-blur" width="100%">
+          <img loading="lazy" decoding="async" src="assets/imgs/creatives/durable-stock-1.jpg" alt="skn industries" class="img-blur" width="100%">
           <div class="overlay-text1">
             <h4>Durable Stock</h5>
               <h6>Customized Stock adjustments to handle your productâ€™s weight.</h6>
           </div>
         </div>
         <div class="col-lg-4 o-text">
-          <img src="assets/imgs/creatives/pricise-sizing.jpg" alt="skn industries" class="img-blur" width="100%">
+          <img loading="lazy" decoding="async" src="assets/imgs/creatives/pricise-sizing.jpg" alt="skn industries" class="img-blur" width="100%">
           <div class="overlay-text1">
             <h4>Precise Sizing</h>
               <h6>Latest Tools and Machinery giving us the ability to achieve perfection.</h6>
           </div>
         </div>
         <div class="col-lg-4 o-text">
-          <img src="assets/imgs/creatives/Accurate-Color.jpg" alt="skn industries" class="img-blur" width="100%">
+          <img loading="lazy" decoding="async" src="assets/imgs/creatives/Accurate-Color.jpg" alt="skn industries" class="img-blur" width="100%">
           <div class="overlay-text1">
             <h4>Accurate Color</h>
               <h6>Digital Color Assessment System to ensure color accuracy.</h6>
@@ -1059,21 +1060,21 @@ if (isset($_GET['b'])) {
       </div>
       <div class="row g-3">
         <div class="col-lg-4 o-text">
-          <img src="assets/imgs/creatives/Lively-Printing-1.jpg" alt="skn industries" class="img-blur" width="100%">
+          <img loading="lazy" decoding="async" src="assets/imgs/creatives/Lively-Printing-1.jpg" alt="skn industries" class="img-blur" width="100%">
           <div class="overlay-text1">
             <h4>Lively Printing</h>
               <h6>High-end digital printing making your products stand out.</h6>
           </div>
         </div>
         <div class="col-lg-4 o-text">
-          <img src="assets/imgs/creatives/Attention-to-detail.jpg" alt="skn industries" class="img-blur" width="100%">
+          <img loading="lazy" decoding="async" src="assets/imgs/creatives/Attention-to-detail.jpg" alt="skn industries" class="img-blur" width="100%">
           <div class="overlay-text1">
             <h4>Attention to detail</h>
               <h6>Totally customized solutions tailored for your brandâ€™s uniqueness.</h6>
           </div>
         </div>
         <div class="col-lg-4 o-text">
-          <img src="assets/imgs/creatives/premium-outlook-1.jpg" alt="skn industries" class="img-blur" width="100%">
+          <img loading="lazy" decoding="async" src="assets/imgs/creatives/premium-outlook-1.jpg" alt="skn industries" class="img-blur" width="100%">
           <div class="overlay-text1">
             <h4>Premium Outlook</h4>
             <h6>Top-notch material & Finishing, giving premium feel to your product.</h6>
@@ -1298,7 +1299,7 @@ if (isset($_GET['b'])) {
         <div class="home-blogs__layout">
           <article class="home-blog-featured">
             <a class="home-blog-featured__media" href="<?php echo $featured_url; ?>">
-              <img src="<?php echo $featured_img; ?>" alt="<?php echo $featured_title; ?>">
+              <img loading="lazy" decoding="async" src="<?php echo $featured_img; ?>" alt="<?php echo $featured_title; ?>">
               <span>Featured</span>
             </a>
             <div class="home-blog-featured__body">
@@ -1330,7 +1331,7 @@ if (isset($_GET['b'])) {
                       ?>
                       <article class="home-blog-list-card">
                         <a class="home-blog-list-card__media" href="<?php echo $blog_url; ?>" <?php echo $duplicate_tab; ?>>
-                          <img src="<?php echo $blog_img; ?>" alt="<?php echo $blog_title; ?>">
+                          <img loading="lazy" decoding="async" src="<?php echo $blog_img; ?>" alt="<?php echo $blog_title; ?>">
                         </a>
                         <div class="home-blog-list-card__content">
                           <div class="home-blog-meta">
@@ -1384,7 +1385,7 @@ if (isset($_GET['b'])) {
             ?>
             <div class="swiper-slide">
               <div>
-                <img src="./admin/home/<?= $print['image'] ?>" alt="skn industries" srcset="" width="50%" class="s-img">
+                <img loading="lazy" decoding="async" src="./admin/home/<?= $print['image'] ?>" alt="skn industries" srcset="" width="50%" class="s-img">
               </div>
             </div>
 
@@ -1404,7 +1405,7 @@ if (isset($_GET['b'])) {
       <div class="modal-content" style="border-radius:10px; overflow:hidden; box-shadow:0px 0px 10px rgba(0,0,0,0.2);">
         <div class="modal-header" style="background:#2A3695; color:#fff; padding:10px 15px;">
           <h5 class="modal-title" style="font-weight:600;">Enquiry Form</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="background:white; color:#2A3695; border-radius:50%; width:32px; height:32px;
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="background:white; color:#2A3695; border-radius:50%; width:32px; height:32px;
               text-align:center; border:1px solid white; font-size:22px; line-height:18px;
               display:flex; justify-content:center; align-items:center; cursor:pointer;"
             onmouseover="this.style.background='#fff'; this.style.color='#2A3695';"
@@ -1452,7 +1453,7 @@ if (isset($_GET['b'])) {
                 data-sitekey="<?php echo htmlspecialchars(RECAPTCHA_SITE_KEY, ENT_QUOTES); ?>"></div>
             </div>
             <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-              <button type="button" data-dismiss="modal" style="padding:7px 18px; border-radius:5px; border:1px solid #2A3695; background:white; color:#2A3695;
+              <button type="button" data-bs-dismiss="modal" style="padding:7px 18px; border-radius:5px; border:1px solid #2A3695; background:white; color:#2A3695;
                   font-weight:500; transition:0.3s; cursor:pointer;"
                 onmouseover="this.style.background='#2A3695'; this.style.color='white';"
                 onmouseout="this.style.background='white'; this.style.color='#2A3695';">
@@ -1480,7 +1481,7 @@ if (isset($_GET['b'])) {
         });
       }
     };
-    $(document).on('shown.bs.modal', '#exampleModalCenter', function () {
+    document.querySelector('#exampleModalCenter').addEventListener('shown.bs.modal', function () {
       if (typeof grecaptcha === 'undefined') return;
       var el = document.getElementById('index-modal-recaptcha');
       if (!el) return;
@@ -1496,22 +1497,10 @@ if (isset($_GET['b'])) {
 
 
 
-  <script>
-    $(document).ready(function () {
-      $("#toggle").click(function () {
-        $(".main").toggleClass("open");
-      });
-    });
-
-    $(document).ready(function () {
-      $(".closebtn").click(function () {
-        $(".main").removeClass("open");
-      });
-    });
-  </script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      if (window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
       var animatedItems = document.querySelectorAll([
         '.industry-bg',
         '.sol-card',
@@ -1560,8 +1549,7 @@ if (isset($_GET['b'])) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-          } else {
-            entry.target.classList.remove('is-visible');
+            scrollObserver.unobserve(entry.target);
           }
         });
       }, {
@@ -1579,19 +1567,8 @@ if (isset($_GET['b'])) {
     integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
     crossorigin="anonymous"></script>
 
-  <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
-    integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-    integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"
-    integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-    crossorigin="anonymous"></script>
 
-  <!-- Swiper JS -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="script.js"></script>
   <script>
     var swiper = new Swiper(".mySwiper74", {
 
@@ -1612,37 +1589,9 @@ if (isset($_GET['b'])) {
     });
   </script>
 
-  <!-- Initialize Swiper -->
-  <script>
-    const progressCircle = document.querySelector(".autoplay-progress svg");
-    const progressContent = document.querySelector(".autoplay-progress span");
-    var swiper = new Swiper(".mySwiper", {
-      spaceBetween: 30,
-      centeredSlides: true,
-      autoplay: {
-        delay: 4000,
-        disableOnInteraction: false,
-      },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-      on: {
-        autoplayTimeLeft(s, time, progress) {
-          progressCircle.style.setProperty("--progress", 1 - progress);
-          progressContent.textContent = `${Math.ceil(time / 1000)}s`;
-        },
-      },
-    });
-  </script>
 
   <script>
-    // mySwiper1
-    var swiper = new Swiper(".mySwiper10", {
+    const partners = new Swiper(".mySwiper10", {
       spaceBetween: 10,
       speed: 2000,
       loop: true,
@@ -1650,14 +1599,6 @@ if (isset($_GET['b'])) {
         delay: 0,
         disableOnInteraction: false,
       },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-      },
       breakpoints: {
         320: {
           slidesPerView: 3,
@@ -1674,88 +1615,20 @@ if (isset($_GET['b'])) {
       },
     });
 
-  </script>
-  <script>
-    var swiper = new Swiper(".mySwiper1", {
-      spaceBetween: 20,
-      centeredSlides: true,
-      autoplay: {
-        delay: 1000,
-        disableOnInteraction: false,
-      },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-      breakpoints: {
-        640: {
-          slidesPerView: 3,
-        },
-        768: {
-          slidesPerView: 4,
-        },
-        1024: {
-          slidesPerView: 7,
-        },
-      },
-    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const autoplay = entry.target.swiper.autoplay;
+          if (entry.isIntersecting) autoplay.start();
+          else autoplay.stop();
+        }
+      });
+      observer.observe(swiper.el);
+      observer.observe(partners.el);
+    }
   </script>
 
-  <script>
-    var swiper = new Swiper(".mySwiper2", {
-      spaceBetween: 30,
-      centeredSlides: true,
-      autoplay: {
-        delay: 2500,
-        disableOnInteraction: false,
-      },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-    });
-  </script>
 
-  <script>
-    var swiper = new Swiper(".mySwiper4", {
-      spaceBetween: 30,
-      centeredSlides: true,
-      autoplay: {
-        delay: 2000,
-        disableOnInteraction: false,
-      },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-      breakpoints: {
-        320: {
-          slidesPerView: 3,
-        },
-        640: {
-          slidesPerView: 5,
-        },
-        768: {
-          slidesPerView: 7,
-        },
-        1024: {
-          slidesPerView: 9,
-        },
-      },
-    });
-  </script>
 
   <script>
     (function () {
