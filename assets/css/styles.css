@@ -2278,15 +2278,15 @@ footer {
     transform 0.72s ease;
 }
 
-.reveal-slide {
+.reveal-slide.scroll-animate {
   opacity: 0;
 }
 
-.reveal-slide--left {
+.reveal-slide--left.scroll-animate {
   transform: translateX(-46px);
 }
 
-.reveal-slide--right {
+.reveal-slide--right.scroll-animate {
   transform: translateX(46px);
 }
 
